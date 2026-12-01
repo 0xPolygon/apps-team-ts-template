@@ -1,5 +1,11 @@
 # @polygonlabs/example-schemas
 
+## 1.2.5
+
+### Patch Changes
+
+- [#84](https://github.com/0xPolygon/apps-team-ts-template/pull/84) [`ade0879`](https://github.com/0xPolygon/apps-team-ts-template/commit/ade0879b1b99471d2531257f31b3095befa8d107) Thanks [@MaximusHaximus](https://github.com/MaximusHaximus)! - Adds a README that explains what the package contains and how to import its schemas, registry and OpenAPI spec.
+
 ## 1.2.4
 
 ### Patch Changes
