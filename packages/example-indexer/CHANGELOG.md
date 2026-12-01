@@ -1,5 +1,11 @@
 # @polygonlabs/example-indexer
 
+## 0.2.6
+
+### Patch Changes
+
+- [#104](https://github.com/0xPolygon/apps-team-ts-template/pull/104) [`bc8f9e2`](https://github.com/0xPolygon/apps-team-ts-template/commit/bc8f9e25e8b3183f069f9c3d3f92aca99dd7abdb) Thanks [@MaximusHaximus](https://github.com/MaximusHaximus)! - Exercise a release that tags only private packages on the newer changesets CLI.
+
 ## 0.2.5
 
 ### Patch Changes
