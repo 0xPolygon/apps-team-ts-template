@@ -1,5 +1,11 @@
 # @polygonlabs/example-schemas
 
+## 1.2.6
+
+### Patch Changes
+
+- [#102](https://github.com/0xPolygon/apps-team-ts-template/pull/102) [`8ce9c0d`](https://github.com/0xPolygon/apps-team-ts-template/commit/8ce9c0df861975bbf0e6a341b2d49de58d3845ac) Thanks [@MaximusHaximus](https://github.com/MaximusHaximus)! - Exercise a release of a public package after moving to the newer changesets CLI.
+
 ## 1.2.5
 
 ### Patch Changes
