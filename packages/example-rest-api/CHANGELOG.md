@@ -1,5 +1,12 @@
 # example-rest-api
 
+## 0.6.7
+
+### Patch Changes
+
+- Updated dependencies [[`3c5a8c1`](https://github.com/0xPolygon/apps-team-ts-template/commit/3c5a8c1508cce16ffcc8a145f2c2a8c2c1982297)]:
+  - @polygonlabs/example-db@0.2.4
+
 ## 0.6.6
 
 ### Patch Changes

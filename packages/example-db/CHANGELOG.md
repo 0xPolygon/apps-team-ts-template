@@ -1,5 +1,11 @@
 # @polygonlabs/example-db
 
+## 0.2.4
+
+### Patch Changes
+
+- [#100](https://github.com/0xPolygon/apps-team-ts-template/pull/100) [`3c5a8c1`](https://github.com/0xPolygon/apps-team-ts-template/commit/3c5a8c1508cce16ffcc8a145f2c2a8c2c1982297) Thanks [@MaximusHaximus](https://github.com/MaximusHaximus)! - Exercise a release that tags only private packages.
+
 ## 0.2.3
 
 ### Patch Changes
