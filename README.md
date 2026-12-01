@@ -76,6 +76,9 @@ pnpm --filter @polygonlabs/example-frontend run dev
 
 ### Per-package
 
+Run these from the repository root. `--filter` takes the package name from the package's own
+`package.json` (for example `@polygonlabs/example-rest-api`), not its directory.
+
 | Script | Description |
 |--------|-------------|
 | `pnpm --filter <name> run dev` | Start in development mode |
