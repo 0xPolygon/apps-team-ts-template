@@ -1,0 +1,69 @@
+# Temporary probe of GitHub job-condition evaluation for the shared release
+# workflow. Job conditions are copied from its source; steps are no-ops.
+name: "Probe: release job conditions"
+on:
+  workflow_call:
+    inputs:
+      snapshot_tag:
+        type: string
+        default: ""
+      cli_major:
+        type: string
+        required: true
+      collect_fails:
+        type: boolean
+        default: false
+permissions: {}
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      has_changesets: ${{ steps.o.outputs.has_changesets }}
+      cli_major: ${{ steps.o.outputs.cli_major }}
+    steps:
+      - id: o
+        env:
+          MAJOR: ${{ inputs.cli_major }}
+        run: echo "has_changesets=false" >> "$GITHUB_OUTPUT"; echo "cli_major=$MAJOR" >> "$GITHUB_OUTPUT"
+  build:
+    needs: version
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      has_tarballs: ${{ steps.o.outputs.has_tarballs }}
+    steps:
+      - id: o
+        run: echo "has_tarballs=true" >> "$GITHUB_OUTPUT"
+  collect-tags:
+    needs:
+      - version
+      - build
+    if: inputs.snapshot_tag == '' && needs.version.outputs.has_changesets == 'false' && needs.version.outputs.cli_major == '3'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - env:
+          FAIL: ${{ inputs.collect_fails }}
+        run: if [ "$FAIL" = "true" ]; then echo "collect-tags fails"; exit 1; fi; echo "collect-tags ok"
+  publish:
+    needs:
+      - version
+      - build
+      - collect-tags
+    if: ${{ !cancelled() && inputs.snapshot_tag == '' && needs.build.result == 'success' && needs.build.outputs.has_tarballs == 'true' && ((needs.version.outputs.cli_major == '3' && needs.collect-tags.result == 'success') || (needs.version.outputs.cli_major == '2' && needs.collect-tags.result == 'skipped')) }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: echo PUBLISH-RAN
+  finalize:
+    needs:
+      - version
+      - build
+      - collect-tags
+      - publish
+    if: always() && inputs.snapshot_tag == '' && needs.version.outputs.has_changesets == 'false' && needs.build.result == 'success' && (needs.collect-tags.result == 'success' || needs.version.outputs.cli_major != '3') && (needs.publish.result == 'success' || (needs.publish.result == 'skipped' && needs.build.outputs.has_tarballs == 'false'))
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: echo FINALIZE-RAN

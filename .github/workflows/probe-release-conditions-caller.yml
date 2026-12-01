@@ -1,0 +1,25 @@
+# Temporary probe of GitHub job-condition evaluation for the shared release
+# workflow. Job conditions are copied from its source; steps are no-ops.
+name: "Probe: release job conditions (caller)"
+on:
+  push:
+    branches:
+      - test/probe-publish-needs
+permissions: {}
+jobs:
+  case-2x-collect-skipped:
+    uses: ./.github/workflows/probe-release-conditions.yml
+    with:
+      snapshot_tag: ""
+      cli_major: "2"
+  case-3x-collect-succeeds:
+    uses: ./.github/workflows/probe-release-conditions.yml
+    with:
+      snapshot_tag: ""
+      cli_major: "3"
+  case-3x-collect-fails:
+    uses: ./.github/workflows/probe-release-conditions.yml
+    with:
+      snapshot_tag: ""
+      cli_major: "3"
+      collect_fails: true
