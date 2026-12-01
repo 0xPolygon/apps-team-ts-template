@@ -47,6 +47,9 @@ Publishing waits for a reviewer's approval in the `npm-publish` environment, and
 
 ## Getting Started
 
+You need Node 24 (the version in `.nvmrc`) and pnpm. The root `package.json` pins the pnpm version in
+`packageManager`, so `corepack enable` installs the right one.
+
 ```bash
 # Install all dependencies
 pnpm install
