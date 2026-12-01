@@ -1,5 +1,13 @@
 # example-rest-api
 
+## 0.6.5
+
+### Patch Changes
+
+- Updated dependencies [[`f2dc54d`](https://github.com/0xPolygon/apps-team-ts-template/commit/f2dc54dcaa9540bfb8775e6642e82111727ce7a5), [`f2dc54d`](https://github.com/0xPolygon/apps-team-ts-template/commit/f2dc54dcaa9540bfb8775e6642e82111727ce7a5)]:
+  - @polygonlabs/example-db@0.2.3
+  - @polygonlabs/example-schemas@1.2.4
+
 ## 0.6.4
 
 ### Patch Changes

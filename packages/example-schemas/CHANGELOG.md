@@ -1,5 +1,11 @@
 # @polygonlabs/example-schemas
 
+## 1.2.4
+
+### Patch Changes
+
+- [#94](https://github.com/0xPolygon/apps-team-ts-template/pull/94) [`f2dc54d`](https://github.com/0xPolygon/apps-team-ts-template/commit/f2dc54dcaa9540bfb8775e6642e82111727ce7a5) Thanks [@MaximusHaximus](https://github.com/MaximusHaximus)! - Exercise a release of a public package on the current release workflow.
+
 ## 1.2.3
 
 ### Patch Changes

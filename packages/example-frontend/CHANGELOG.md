@@ -1,5 +1,12 @@
 # example-frontend
 
+## 1.0.12
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @polygonlabs/example-client@0.6.4
+
 ## 1.0.11
 
 ### Patch Changes
