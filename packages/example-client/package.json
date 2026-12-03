@@ -1,6 +1,6 @@
 {
   "name": "@polygonlabs/example-client",
-  "version": "0.6.6",
+  "version": "0.6.7",
   "description": "Type-safe REST client for the Example REST API",
   "type": "module",
   "private": true,

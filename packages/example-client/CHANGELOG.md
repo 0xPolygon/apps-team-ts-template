@@ -1,5 +1,12 @@
 # @polygonlabs/example-client
 
+## 0.6.7
+
+### Patch Changes
+
+- Updated dependencies [[`1e902dc`](https://github.com/0xPolygon/apps-team-ts-template/commit/1e902dc3087bb21260b905fa4bd18abc52de6495)]:
+  - @polygonlabs/example-schemas@1.2.7
+
 ## 0.6.6
 
 ### Patch Changes
