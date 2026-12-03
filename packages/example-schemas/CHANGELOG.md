@@ -1,5 +1,11 @@
 # @polygonlabs/example-schemas
 
+## 1.2.7
+
+### Patch Changes
+
+- [#108](https://github.com/0xPolygon/apps-team-ts-template/pull/108) [`1e902dc`](https://github.com/0xPolygon/apps-team-ts-template/commit/1e902dc3087bb21260b905fa4bd18abc52de6495) Thanks [@MaximusHaximus](https://github.com/MaximusHaximus)! - Exercise a release of a public package through the shared release workflow, with publishing gated on tag collection.
+
 ## 1.2.6
 
 ### Patch Changes
