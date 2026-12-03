@@ -20,7 +20,7 @@ jobs:
       # The shared workflow's publish-environment preflight reads the `npm-publish`
       # environment's protection rules, which needs Actions read on a private repository.
       actions: read
-    uses: 0xPolygon/pipelines/.github/workflows/apps-npm-release.yml@main
+    uses: 0xPolygon/pipelines/.github/workflows/apps-npm-release.yml@371fcf1f80dee41d59ae58e4c25c843864e6733d
     secrets:
       CHANGESET_RELEASE_BOT_APP_ID: ${{ secrets.CHANGESET_RELEASE_BOT_APP_ID }}
       CHANGESET_RELEASE_BOT_APP_PRIVATE_KEY: ${{ secrets.CHANGESET_RELEASE_BOT_APP_PRIVATE_KEY }}
