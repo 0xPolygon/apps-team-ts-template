@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   release:
-    uses: 0xPolygon/pipelines/.github/workflows/apps-npm-release.yml@6ebfcb9d4a0f5573e59247d4a373fb099555f3e2
+    uses: 0xPolygon/pipelines/.github/workflows/apps-npm-release.yml@main
     secrets:
       CHANGESET_RELEASE_BOT_APP_ID: ${{ secrets.CHANGESET_RELEASE_BOT_APP_ID }}
       CHANGESET_RELEASE_BOT_APP_PRIVATE_KEY: ${{ secrets.CHANGESET_RELEASE_BOT_APP_PRIVATE_KEY }}
