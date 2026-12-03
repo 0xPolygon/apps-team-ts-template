@@ -1,5 +1,11 @@
 # @polygonlabs/example-schemas
 
+## 1.2.8
+
+### Patch Changes
+
+- [#114](https://github.com/0xPolygon/apps-team-ts-template/pull/114) [`2e6a306`](https://github.com/0xPolygon/apps-team-ts-template/commit/2e6a306f82dd2e7c20cefda529be69b7b945d2a4) Thanks [@MaximusHaximus](https://github.com/MaximusHaximus)! - Exercise a release of a public package through the shared release workflow after a toolchain update.
+
 ## 1.2.7
 
 ### Patch Changes
