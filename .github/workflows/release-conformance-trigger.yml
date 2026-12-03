@@ -10,9 +10,10 @@ on:
   pull_request:
   merge_group:
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   conformance:
+    permissions:
+      contents: read
     uses: 0xPolygon/pipelines/.github/workflows/apps-release-conformance.yml@main

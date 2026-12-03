@@ -17,13 +17,15 @@ on:
         required: true
         type: string
 
-permissions:
-  contents: read
-  id-token: write
+permissions: {}
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    permissions:
+      # `id-token` is granted to `release` only; add it here only if a step in
+      # this job authenticates to a cloud.
+      contents: read
     env:
       # Public Ethereum mainnet RPC — no token required. Used here because
       # the template's docker-test job should exercise the canonical test
@@ -62,6 +64,9 @@ jobs:
   release:
     needs: test
     if: needs.test.outputs.should_build == 'true'
+    permissions:
+      contents: read
+      id-token: write
     uses: 0xPolygon/pipelines/.github/workflows/apps-docker-release.yml@main
     with:
       image_name: ${{ needs.test.outputs.image_name }}
