@@ -4,13 +4,14 @@ on:
   pull_request:
     branches: [main]
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   ci:
     name: CI - lint / typecheck / test
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       # Check out first so the integration resources' docker-compose.yml and
       # start script are present before the CI composite (which does its own
@@ -34,4 +35,6 @@ jobs:
     # rebuilds (regenerating openapi.json and its dist/) before
     # example-client regenerates, so the client codegen resolves the schemas
     # package's built dist/ exactly as a fresh checkout requires.
+    permissions:
+      contents: read
     uses: 0xPolygon/pipelines/.github/workflows/apps-codegen-drift-check.yml@main
