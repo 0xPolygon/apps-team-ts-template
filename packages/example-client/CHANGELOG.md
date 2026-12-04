@@ -1,5 +1,11 @@
 # @polygonlabs/example-client
 
+## 0.6.9
+
+### Patch Changes
+
+- [#119](https://github.com/0xPolygon/apps-team-ts-template/pull/119) [`f6d6bb4`](https://github.com/0xPolygon/apps-team-ts-template/commit/f6d6bb4ba9c48f36a563a0c5a70bb3e3ef3272ee) Thanks [@MaximusHaximus](https://github.com/MaximusHaximus)! - Pick up the shared Docker test action's fix so a release tag for a package without a Dockerfile skips cleanly.
+
 ## 0.6.8
 
 ### Patch Changes
