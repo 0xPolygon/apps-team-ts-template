@@ -1,5 +1,11 @@
 # example-rest-api
 
+## 0.6.12
+
+### Patch Changes
+
+- [#122](https://github.com/0xPolygon/apps-team-ts-template/pull/122) [`3a57c36`](https://github.com/0xPolygon/apps-team-ts-template/commit/3a57c366fc7f15afeebfb9378befe89475cdeadf) Thanks [@MaximusHaximus](https://github.com/MaximusHaximus)! - Exercise a Docker release of a service and the skip of library packages on the updated Docker test action.
+
 ## 0.6.11
 
 ### Patch Changes

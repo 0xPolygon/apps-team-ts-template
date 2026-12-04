@@ -1,5 +1,12 @@
 # example-frontend
 
+## 1.0.18
+
+### Patch Changes
+
+- Updated dependencies [[`3a57c36`](https://github.com/0xPolygon/apps-team-ts-template/commit/3a57c366fc7f15afeebfb9378befe89475cdeadf)]:
+  - @polygonlabs/example-client@0.6.10
+
 ## 1.0.17
 
 ### Patch Changes
