@@ -13,4 +13,5 @@ rules:
         0xPolygon/pipelines/.github/workflows/apps-docker-release.yml: ref-pin
         0xPolygon/pipelines/.github/workflows/apps-npm-release.yml: ref-pin
         0xPolygon/pipelines/.github/workflows/apps-release-conformance.yml: ref-pin
+        0xPolygon/pipelines/.github/workflows/apps-static-deploy.yml: ref-pin
         '*': hash-pin
