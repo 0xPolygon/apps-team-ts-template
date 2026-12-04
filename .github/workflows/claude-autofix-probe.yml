@@ -21,7 +21,7 @@ jobs:
       id-token: write
       actions: read
       checks: read
-    uses: 0xPolygon/pipelines/.github/workflows/ai-platform-claude-autofix.yml@a28ed0bf39df4480bf8e0e5d9102c2aa6e64aafc # probe
+    uses: 0xPolygon/pipelines/.github/workflows/ai-platform-claude-autofix.yml@bb6d36197e6187841d8a4512ace8b5aae817e7ac # probe
     secrets:
       CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
     with:
