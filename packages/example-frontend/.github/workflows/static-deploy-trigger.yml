@@ -1,7 +1,8 @@
 # Reference deploy trigger for a standalone frontend repository. It does not
 # run from this directory: copy it to `.github/workflows/static-deploy-trigger.yml`
-# in the frontend's own repository, and set the tag pattern to that
-# repository's package name. Keep the `if:` line of the `deploy` job as it is.
+# in the frontend's own repository, set the tag pattern to that repository's
+# package name, and set the branch under `branches:` to its default branch if
+# that is not `main`. Keep the `if:` line of the `deploy` job as it is.
 name: Static deploy Trigger
 
 on:
