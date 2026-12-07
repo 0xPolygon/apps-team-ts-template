@@ -1,5 +1,16 @@
 # example-frontend
 
+## 1.0.19
+
+### Patch Changes
+
+- [#124](https://github.com/0xPolygon/apps-team-ts-template/pull/124) [`bd9d583`](https://github.com/0xPolygon/apps-team-ts-template/commit/bd9d58330a74bd3ec66e2e5f5e0bbb6d4823cdb8) Thanks [@MaximusHaximus](https://github.com/MaximusHaximus)! - Replace the reference deploy workflow with a trigger for the shared static deploy workflow
+  
+  The reference `deploy.yaml` is now `static-deploy-trigger.yml`, a consumer copy that calls the shared
+  workflow. Staging deploys on a push to the default branch and production on the package's release tag.
+  The build runs in a job that receives no secret, so the public build-time values are passed from
+  repository variables.
+
 ## 1.0.18
 
 ### Patch Changes
