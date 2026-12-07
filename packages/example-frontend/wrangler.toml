@@ -8,7 +8,7 @@ send_metrics = false
 [assets]
 directory = "./dist"
 
-# No [build] hook: the workflow builds in its own step, so wrangler never runs
+# No [build] hook: the workflow builds in its own job, so wrangler never runs
 # the build with the Cloudflare token in its environment.
 
 [env.staging]
