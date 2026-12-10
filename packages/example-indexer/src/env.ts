@@ -37,8 +37,10 @@ const falsyStrings = ['false', 'no', 'n', '0', 'off'];
 const booleanStrings = [...truthyStrings, ...falsyStrings, true, false];
 
 const BooleanOrBooleanStringSchema = z
-  .any()
-  .refine((val) => booleanStrings.includes(val), { message: 'must be boolean' })
+  .unknown()
+  .refine((val) => booleanStrings.some((allowed) => allowed === val), {
+    message: 'must be boolean'
+  })
   .transform((val) => {
     if (typeof val === 'boolean') return val;
     if (typeof val === 'string') {
