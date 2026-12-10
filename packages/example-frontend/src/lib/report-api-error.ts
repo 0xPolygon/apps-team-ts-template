@@ -32,33 +32,9 @@
  *     event, but tagged so dashboards can route it.
  */
 
-// `@sentry/react` re-exports `captureException` / `captureMessage` /
-// `withScope` via `export * from '@sentry/browser'`. The wildcard is
-// honoured at runtime, but TS's `import { ... } from '@sentry/react'`
-// doesn't always pick up the re-exports through the `typesVersions`
-// chain — depends on how the consumer's tsconfig resolves the
-// package. Namespace import + a typed shim is the resolution-stable
-// pattern; the symbols are guaranteed to exist at runtime.
-import * as Sentry from '@sentry/react';
+import { captureException, captureMessage, withScope } from '@sentry/react';
 
 import { categorizeApiError } from '@polygonlabs/zod-to-openapi-heyapi/errors';
-
-interface SentryScopeLike {
-  setTag(key: string, value: string): void;
-  setContext(key: string, ctx: Record<string, unknown>): void;
-}
-interface SentryCaptureOptions {
-  level?: 'error';
-  tags?: Record<string, string>;
-  extra?: Record<string, unknown>;
-}
-interface SentryShim {
-  withScope(fn: (scope: SentryScopeLike) => string | undefined): string | undefined;
-  captureException(error: unknown, options?: SentryCaptureOptions): string;
-  captureMessage(message: string, options?: SentryCaptureOptions): string;
-}
-const sentry = Sentry as unknown as SentryShim;
-const { captureException, captureMessage, withScope } = sentry;
 
 /**
  * Capture an API error to Sentry with a category tag.
@@ -121,7 +97,11 @@ export function reportApiError(
  */
 function safeStringify(value: unknown): string {
   try {
-    return JSON.stringify(value, (_key, v) => (typeof v === 'bigint' ? `${v.toString()}n` : v), 2);
+    return JSON.stringify(
+      value,
+      (_key: string, v: unknown): unknown => (typeof v === 'bigint' ? `${v.toString()}n` : v),
+      2
+    );
   } catch {
     return `[unserialisable: ${typeof value}]`;
   }
