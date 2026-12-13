@@ -1,0 +1,25 @@
+name: Dependency review trigger
+
+# Fails a PR that adds a dependency with a known high-severity advisory or a licence
+# outside the shared allowlist, using the shared dependency-review check.
+# Runs on every PR (no path filter) so it can be a required check.
+# Needs the dependency graph: public repos, or private repos with GitHub Code Security.
+# Called by full commit SHA because the workflow's owner asks for it;
+# the Apps shared workflows stay at @main.
+#
+# A package already in the tree under a licence the allowlist excludes is exempted by name:
+#
+#   with:
+#     allow-dependencies-licenses: >-
+#       pkg:npm/@img/sharp-libvips-linux-x64
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  dependency-review:
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: 0xPolygon/pipelines/.github/workflows/security-dependency-review.yml@0c315ba74c87a5bda4977d1276b71a5033d0e05e # main
