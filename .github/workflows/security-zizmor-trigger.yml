@@ -2,7 +2,7 @@ name: Workflow lint trigger
 
 # Lints this repository's workflow files with the shared workflow-lint check.
 # Findings are uploaded to code scanning; the job itself passes.
-# Runs on every PR (no path filter) so it can be a required check.
+# Required for every repository: runs on every PR (no path filter) so it can be a required check.
 # Called by full commit SHA because the lint workflow's owner asks for it;
 # the Apps shared workflows stay at @main.
 on:

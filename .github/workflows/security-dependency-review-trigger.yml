@@ -2,7 +2,7 @@ name: Dependency review trigger
 
 # Fails a PR that adds a dependency with a known high-severity advisory or a licence
 # outside the shared allowlist, using the shared dependency-review check.
-# Runs on every PR (no path filter) so it can be a required check.
+# Required for every repository: runs on every PR (no path filter) so it can be a required check.
 # Needs the dependency graph: public repos, or private repos with GitHub Code Security.
 # Called by full commit SHA because the workflow's owner asks for it;
 # the Apps shared workflows stay at @main.
