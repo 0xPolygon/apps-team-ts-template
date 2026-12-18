@@ -20,4 +20,4 @@ jobs:
       contents: read
       actions: read
       security-events: write
-    uses: 0xPolygon/pipelines/.github/workflows/security-zizmor.yml@0c315ba74c87a5bda4977d1276b71a5033d0e05e # main
+    uses: 0xPolygon/pipelines/.github/workflows/security-zizmor.yml@10558d14a25774c5603224139fc725c0424f4170 # main
