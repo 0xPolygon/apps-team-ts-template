@@ -1,0 +1,29 @@
+# Temporary probe of the shared Claude autofix workflow's path hook.
+# Not for merge: this branch is deleted after the probe.
+name: Claude Autofix probe
+
+on:
+  pull_request_review:
+    types: [submitted]
+
+concurrency:
+  group: claude-autofix-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  claude-autofix:
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+      checks: read
+    uses: 0xPolygon/pipelines/.github/workflows/ai-platform-claude-autofix.yml@bb6d36197e6187841d8a4512ace8b5aae817e7ac # probe
+    secrets:
+      CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+    with:
+      denied_paths: |
+        probe/denied.txt
