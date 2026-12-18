@@ -16,7 +16,7 @@ jobs:
       # Check out first so the integration resources' docker-compose.yml and
       # start script are present before the CI composite (which does its own
       # checkout) runs `pnpm test`.
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Start integration test infrastructure
@@ -28,7 +28,7 @@ jobs:
         # FIRESTORE_EMULATOR_HOST to $GITHUB_ENV so vitest.globalSetup defers to
         # these instead of managing Docker itself — the canonical CI handoff.
         run: .github/scripts/start-integration-resources.sh localhost
-      - uses: 0xPolygon/pipelines/.github/actions/ci@332867571721d220895ee4178d9b650db42a6da2 # main
+      - uses: 0xPolygon/pipelines/.github/actions/ci@10558d14a25774c5603224139fc725c0424f4170 # main
 
   drift-check:
     # Discrete PR-check status separate from lint/typecheck/test so a drift
